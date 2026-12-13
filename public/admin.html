@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>لوحة مشرف فال الريان | تحرير مباشر طبق الأصل</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-storage-compat.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        editorial: {
+                            ivory: '#FAF7F2',
+                            cream: '#F3EDE4',
+                            champagne: '#EFE6D8',
+                            charcoal: '#1A1715',
+                            taupe: '#6E655F',
+                            gold: '#C58A25',
+                            goldBright: '#EBC96B',
+                            goldLight: '#FFF0B8',
+                            border: '#E6DEC8'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        :root {
+            --gold-deep: #895713;
+            --gold-mid: #C58A25;
+            --gold-bright: #EBC96B;
+            --gold-gradient: linear-gradient(112deg, #8B5814 0%, #C58A25 24%, #F4D985 48%, #DCA83F 68%, #9D6418 100%);
+            --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #FAF7F2;
+            color: #1A1715;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(197, 138, 37, 0.07) 0%, transparent 38%),
+                radial-gradient(circle at 88% 22%, rgba(235, 201, 107, 0.09) 0%, transparent 42%);
+        }
+        .font-amiri { font-family: 'Amiri', serif; }
+        .hairline-border { border-color: #E6DEC8; }
+        .gold-gradient-text {
+            background: var(--gold-gradient);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .editorial-title {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.22em;
+        }
+        .editorial-title::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: clamp(54px, 24%, 104px);
+            height: 3px;
+            border-radius: 99px;
+            background: var(--gold-gradient);
+        }
+        .luxury-frame {
+            position: relative;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FCF9F4 100%);
+            border: 1px solid #E4D7BE;
+            border-radius: 22px;
+            box-shadow: 0 18px 46px rgba(42, 29, 12, 0.055), inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+        }
+        .luxury-frame::before {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(197, 138, 37, 0.24);
+            border-radius: 16px;
+            pointer-events: none;
+        }
+        .luxury-button {
+            border: 1px solid rgba(137, 87, 19, 0.38);
+            border-radius: 14px;
+            color: #24190B;
+            background: var(--gold-gradient);
+            background-size: 190% 100%;
+            box-shadow: 0 8px 20px rgba(160, 105, 25, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            transition: transform 0.25s var(--ease-luxury), box-shadow 0.25s var(--ease-luxury);
+        }
+        .luxury-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(160, 105, 25, 0.28);
+        }
+        .luxury-outline-button {
+            border-radius: 14px;
+            border: 1px solid #C58A25;
+            color: #1A1715;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(255, 244, 207, 0.78));
+            transition: all 0.25s var(--ease-luxury);
+        }
+        .luxury-outline-button:hover {
+            color: #895713;
+            border-color: #E0B84F;
+            transform: translateY(-2px);
+        }
+        .editable-target {
+            cursor: pointer;
+            border-radius: 10px;
+            transition: outline-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .editable-target:hover {
+            outline: 1.5px dashed rgba(197, 138, 37, 0.75);
+            outline-offset: 3px;
+            background-color: rgba(255, 241, 199, 0.28);
+        }
+        .editable-loading {
+            position: relative;
+            pointer-events: none;
+            opacity: 0.72;
+        }
+        .editable-loading::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 18px;
+            height: 18px;
+            margin: -9px 0 0 -9px;
+            border: 2.5px solid rgba(197, 138, 37, 0.25);
+            border-top-color: #895713;
+            border-radius: 50%;
+            animation: spinWait 0.65s linear infinite;
+            z-index: 20;
+        }
+        @keyframes spinWait {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <div id="admin-shell" class="flex-grow flex flex-col">
+        <header class="bg-editorial-ivory/95 backdrop-blur-md border-b hairline-border sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-editorial-gold"></span>
+                    <div>
+                        <h1 class="font-amiri text-xl sm:text-2xl text-editorial-charcoal leading-none">
+                            فال الريان <span class="text-xs font-sans text-editorial-gold font-bold mr-1">• تحرير مباشر طبق الأصل</span>
+                        </h1>
+                        <p id="status-text" class="text-[11px] text-editorial-taupe mt-0.5">اضغط على أي نص أو صورة داخل الصفحة للتعديل والحفظ بعد التأكيد</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="openDrawerPanel('orders')" class="luxury-outline-button px-3.5 py-1.5 text-xs font-bold cursor-pointer">
+                        الطلبات (<span id="orders-badge">0</span>)
+                    </button>
+                    <button type="button" onclick="openDrawerPanel('add-product')" class="luxury-outline-button px-3.5 py-1.5 text-xs font-bold cursor-pointer">
+                        + منتج جديد
+                    </button>
+                    <button type="button" onclick="openDrawerPanel('settings')" class="luxury-outline-button px-3.5 py-1.5 text-xs font-bold cursor-pointer">
+                        الإعدادات
+                    </button>
+                    <button type="button" onclick="seedDefaultCatalog()" class="luxury-button px-3.5 py-1.5 text-xs font-bold cursor-pointer">
+                        مزامنة الافتراضي
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div id="mirror-storefront" class="flex-grow">
+            <section id="hero" class="border-b hairline-border overflow-hidden">
+                <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[460px]">
+                    <div class="lg:col-span-6 flex flex-col justify-center px-6 sm:px-12 lg:px-14 py-10 lg:py-16 order-2 lg:order-1">
+                        <div class="max-w-lg space-y-5">
+                            <span id="mirror-hero-tag" data-edit-type="text" data-edit-field="heroTag" data-edit-label="الشارة العلوية للواجهة" onclick="triggerEditable(this)" class="editable-target inline-block text-[11px] uppercase tracking-[0.2em] gold-gradient-text font-bold px-1">
+                                إصدار الزفاف الملكي • 2026
+                            </span>
+                            <h2 id="mirror-hero-title" data-edit-type="text" data-edit-field="heroTitle" data-edit-label="العنوان الرئيسي للواجهة" onclick="triggerEditable(this)" class="editable-target font-amiri editorial-title text-3xl sm:text-5xl text-editorial-charcoal leading-[1.2] px-1">
+                                «لأنو يومك مرة واحدة في العمر، لازم يكون ملكي»
+                            </h2>
+                            <p id="mirror-hero-desc" data-edit-type="text" data-edit-field="heroDesc" data-edit-label="وصف الواجهة الرئيسية" onclick="triggerEditable(this)" class="editable-target text-editorial-taupe text-sm sm:text-base leading-relaxed px-1">
+                                تشكيلة منتقاة بعناية تجمع تحت عنوان «الفال» بين فال العريس وفال العروس وفال الضيوف، إلى جانب منتجات العناية والهدايا والباقة المتكاملة المخصصة حسب رغبتكم.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-4 pt-1">
+                                <a href="#catalog" class="luxury-button inline-flex items-center justify-center px-7 py-3 text-xs sm:text-sm font-bold tracking-wider">
+                                    اكتشف التشكيلة
+                                </a>
+                                <a href="#royal-suite" class="luxury-outline-button inline-flex items-center justify-center px-6 py-3 text-xs sm:text-sm font-semibold tracking-wider">
+                                    الباقة المتكاملة
+                                </a>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 pt-5 border-t hairline-border text-center sm:text-right">
+                                <div>
+                                    <span class="font-amiri text-xl sm:text-2xl font-bold gold-gradient-text block">100%</span>
+                                    <span class="text-[11px] text-editorial-taupe">طباعة وتنسيق مخصص</span>
+                                </div>
+                                <div>
+                                    <span class="font-amiri text-xl sm:text-2xl font-bold gold-gradient-text block">50 - 200</span>
+                                    <span class="text-[11px] text-editorial-taupe">باقات فال الضيوف</span>
+                                </div>
+                                <div>
+                                    <span class="font-amiri text-xl sm:text-2xl font-bold gold-gradient-text block">VIP</span>
+                                    <span class="text-[11px] text-editorial-taupe">عناية وهدايا ميكس</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 bg-editorial-cream relative flex items-center justify-center p-8 sm:p-12 lg:border-r hairline-border order-1 lg:order-2">
+                        <div class="luxury-frame w-full max-w-md p-7 sm:p-9 text-center space-y-4">
+                            <div id="mirror-hero-image-box" data-edit-type="image" data-edit-field="heroImage" data-edit-label="صورة البطاقة الجانبية في الواجهة" onclick="triggerEditable(this)" class="editable-target w-44 h-36 mx-auto rounded-2xl bg-editorial-ivory border border-editorial-gold/30 flex items-center justify-center p-3 overflow-hidden">
+                                <svg viewBox="0 0 180 130" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="adminHeroGold" x1="15" y1="10" x2="165" y2="120" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#FFF0B8"/>
+                                            <stop offset="50%" stop-color="#C58A25"/>
+                                            <stop offset="100%" stop-color="#895713"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect x="28" y="42" width="124" height="68" rx="10" fill="#FFFDF9" stroke="url(#adminHeroGold)" stroke-width="2"/>
+                                    <rect x="22" y="28" width="136" height="20" rx="6" fill="#F8EEDB" stroke="url(#adminHeroGold)" stroke-width="2"/>
+                                    <rect x="83" y="28" width="14" height="82" fill="url(#adminHeroGold)"/>
+                                    <path d="M90 28C70 8 48 10 51 22C54 31 73 30 90 28Z" fill="url(#adminHeroGold)"/>
+                                    <path d="M90 28C110 8 132 10 129 22C126 31 107 30 90 28Z" fill="url(#adminHeroGold)"/>
+                                </svg>
+                            </div>
+                            <span class="block text-[11px] tracking-[0.24em] text-editorial-gold font-bold uppercase">
+                                FAL AL RAYAN ATELIER
+                            </span>
+                            <h3 class="font-amiri text-2xl sm:text-3xl text-editorial-charcoal">
+                                بوكسات الفال والتغليف الملكي
+                            </h3>
+                            <p class="text-xs sm:text-sm text-editorial-taupe leading-relaxed">
+                                تخصيص كامل لأسماء العروسين، اختيار الألوان والنكهات، وتنسيق متكامل يليق بقاعات الأفراح والإهداء الفاخر.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <main id="catalog" class="py-14 sm:py-20 px-4 sm:px-8 max-w-7xl mx-auto w-full space-y-10">
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-[11px] uppercase tracking-[0.25em] gold-gradient-text font-bold">
+                        THE CURATED COLLECTION
+                    </span>
+                    <h2 id="mirror-catalog-title" data-edit-type="text" data-edit-field="catalogTitle" data-edit-label="عنوان قسم المتجر" onclick="triggerEditable(this)" class="editable-target font-amiri editorial-title editorial-title-center text-3xl sm:text-5xl text-editorial-charcoal mt-2 mb-4 px-2">
+                        أقسام المتجر
+                    </h2>
+                    <p id="mirror-catalog-desc" data-edit-type="text" data-edit-field="catalogDesc" data-edit-label="وصف أقسام المتجر" onclick="triggerEditable(this)" class="editable-target text-xs sm:text-sm text-editorial-taupe leading-relaxed px-2">
+                        يضم المتجر قسم «الفال» وتحته فال العريس وفال العروس وفال الضيوف، يليهما قسم منتجات العناية وقسم الهدايا.
+                    </p>
+                </div>
+
+                <div id="mirror-products-grid" class="space-y-10"></div>
+            </main>
+
+            <section id="royal-suite" class="bg-editorial-champagne border-y hairline-border py-14 sm:py-20 px-4 sm:px-8">
+                <div class="max-w-6xl mx-auto luxury-frame p-6 sm:p-12">
+                    <div class="space-y-4 max-w-3xl">
+                        <div class="inline-block px-3 py-1 bg-editorial-champagne border hairline-border text-[11px] tracking-widest text-editorial-gold font-semibold">
+                            THE ROYAL BRIDAL SUITE • الباقة المتكاملة
+                        </div>
+                        <h2 id="mirror-suite-title" data-edit-type="text" data-edit-field="suiteTitle" data-edit-label="عنوان الباقة المتكاملة" onclick="triggerEditable(this)" class="editable-target font-amiri editorial-title text-3xl sm:text-4xl text-editorial-charcoal leading-tight px-1">
+                            الباقة الملكية الشاملة للعروسين
+                        </h2>
+                        <p id="mirror-suite-desc" data-edit-type="text" data-edit-field="suiteDesc" data-edit-label="وصف الباقة المتكاملة" onclick="triggerEditable(this)" class="editable-target text-sm text-editorial-taupe leading-relaxed px-1">
+                            تنسيق شامل يجمع بين بوكسات الفال للعروس والعريس وتوزيعات الضيوف ومنتجات العناية والهدايا بتغليف موحد حسب ثيم الزفاف.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="story" class="py-14 sm:py-16 px-4 sm:px-8 max-w-4xl mx-auto text-center">
+                <span class="text-[11px] uppercase tracking-[0.25em] gold-gradient-text font-bold">OUR PHILOSOPHY</span>
+                <h2 id="mirror-story-title" data-edit-type="text" data-edit-field="storyTitle" data-edit-label="عنوان قصة المتجر" onclick="triggerEditable(this)" class="editable-target font-amiri editorial-title editorial-title-center text-3xl sm:text-4xl text-editorial-charcoal mt-2 mb-4 px-2">
+                    قصة المتجر وتفاصيل التغليف
+                </h2>
+                <p id="mirror-story-body" data-edit-type="text" data-edit-field="storyBody" data-edit-label="نص قصة المتجر" onclick="triggerEditable(this)" class="editable-target text-sm sm:text-base text-editorial-taupe leading-loose px-2">
+                    في «فال الريان للأعراس»، ننسق كل قطعة بعناية من لحظة اختيار البوكس والاسم والنكهة أو العدد وحتى التسليم في الموعد المناسب، لتبقى ذكرى الزفاف حاضرة بأناقة.
+                </p>
+            </section>
+
+            <footer class="bg-editorial-cream border-t hairline-border py-10 px-4 sm:px-8">
+                <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-right">
+                    <div>
+                        <h3 id="mirror-brand-name" data-edit-type="text" data-edit-field="brandName" data-edit-label="اسم المتجر" onclick="triggerEditable(this)" class="editable-target font-amiri text-2xl text-editorial-charcoal px-1">فال الريان</h3>
+                        <p id="mirror-footer-tagline" data-edit-type="text" data-edit-field="footerTagline" data-edit-label="عبارة التذييل" onclick="triggerEditable(this)" class="editable-target text-xs text-editorial-taupe mt-1 px-1">لأنو يومك مرة واحدة في العمر، لازم يكون ملكي</p>
+                    </div>
+                    <div class="text-[11px] text-editorial-taupe">
+                        © 2026 فال الريان للأعراس. جميع الحقوق محفوظة.
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد وحفظ التعديل الفوري للنصوص والصور -->
+    <div id="edit-modal-backdrop" onclick="closeEditModal()" class="fixed inset-0 bg-editorial-charcoal/55 z-50 hidden"></div>
+    <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 pointer-events-none">
+        <div role="dialog" aria-modal="true" class="bg-editorial-ivory border hairline-border rounded-2xl w-full max-w-lg p-6 sm:p-7 shadow-2xl pointer-events-auto space-y-5">
+            <div class="flex items-center justify-between border-b hairline-border pb-3">
+                <div>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-editorial-gold font-bold">تأكيد التعديل قبل الحفظ</span>
+                    <h3 id="edit-modal-title" class="font-amiri text-2xl text-editorial-charcoal mt-0.5">تعديل العنصر</h3>
+                </div>
+                <button type="button" onclick="closeEditModal()" class="w-8 h-8 rounded-lg border hairline-border text-editorial-taupe hover:text-editorial-charcoal cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="edit-text-container" class="hidden space-y-2">
+                <label class="block text-xs font-bold text-editorial-charcoal">النص الكامل بعد التعديل</label>
+                <textarea id="edit-text-input" rows="4" class="w-full bg-white border hairline-border rounded-xl p-3 text-sm text-editorial-charcoal outline-none focus:border-editorial-gold"></textarea>
+            </div>
+
+            <div id="edit-image-container" class="hidden space-y-3">
+                <label class="block text-xs font-bold text-editorial-charcoal">رابط أو مسار الصورة (يُملأ تلقائياً بعد الرفع)</label>
+                <input type="text" id="edit-image-input" oninput="refreshModalImagePreview()" placeholder="مثال: https://firebasestorage.googleapis.com/..." class="w-full bg-white border hairline-border rounded-xl px-3.5 py-2.5 text-xs text-editorial-charcoal outline-none focus:border-editorial-gold">
+                <div class="flex flex-wrap items-center gap-3">
+                    <label id="upload-label" class="luxury-outline-button px-3.5 py-2 text-xs font-bold cursor-pointer">
+                        رفع صورة من الجهاز
+                        <input type="file" id="edit-image-file" accept="image/*" capture="environment" onchange="handleModalFileChange(event)" class="hidden">
+                    </label>
+                    <button type="button" onclick="clearModalImageValue()" class="text-xs text-red-700 underline cursor-pointer">استخدام الرسم الافتراضي</button>
+                </div>
+                <div id="edit-image-preview" class="h-40 rounded-xl bg-editorial-cream border hairline-border flex items-center justify-center p-2 overflow-hidden text-xs text-editorial-taupe">
+                    رسم افتراضي
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-2 border-t hairline-border">
+                <button type="button" onclick="closeEditModal()" class="luxury-outline-button px-5 py-2.5 text-xs font-bold cursor-pointer">
+                    إلغاء
+                </button>
+                <button type="button" id="confirm-save-btn" onclick="confirmAndSaveEdit()" class="luxury-button px-6 py-2.5 text-xs font-bold cursor-pointer">
+                    تأكيد وحفظ التعديل
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- درج إدارة الطلبات وإضافة منتج جديد والإعدادات -->
+    <div id="side-panel-backdrop" onclick="closeDrawerPanel()" class="fixed inset-0 bg-editorial-charcoal/50 z-50 hidden"></div>
+    <aside id="side-panel" class="fixed top-0 left-0 h-full w-full sm:w-[480px] bg-editorial-ivory border-r hairline-border z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <div class="px-6 py-4 bg-white border-b hairline-border flex items-center justify-between">
+            <h3 id="side-panel-title" class="font-amiri text-2xl text-editorial-charcoal">إدارة المتجر</h3>
+            <button type="button" onclick="closeDrawerPanel()" class="w-8 h-8 rounded-lg border hairline-border text-editorial-charcoal cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="flex-grow overflow-y-auto p-6 space-y-6 text-xs">
+            <div id="drawer-orders-section" class="hidden space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="font-bold text-editorial-charcoal">الطلبات الواردة</span>
+                    <select id="filter-order-status" onchange="renderOrdersList()" class="border hairline-border rounded-lg px-2.5 py-1 bg-white">
+                        <option value="all">كل الحالات</option>
+                        <option value="new">جديد (new)</option>
+                        <option value="قيد التجهيز">قيد التجهيز</option>
+                        <option value="مكتمل">مكتمل</option>
+                        <option value="ملغى">ملغى</option>
+                    </select>
+                </div>
+                <div id="orders-list" class="space-y-3"></div>
+            </div>
+
+            <div id="drawer-add-product-section" class="hidden space-y-4">
+                <form id="product-form" onsubmit="saveNewProduct(event)" class="space-y-3">
+                    <div>
+                        <label class="block font-bold mb-1">اسم المنتج *</label>
+                        <input type="text" id="p-name" required placeholder="مثال: فال العريس" class="w-full border hairline-border rounded-xl px-3 py-2 bg-white">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-bold mb-1">التصنيف</label>
+                            <select id="p-category" class="w-full border hairline-border rounded-xl px-3 py-2 bg-white">
+                                <option value="groom">فال العريس</option>
+                                <option value="bride">فال العروس</option>
+                                <option value="guests">فال الضيوف</option>
+                                <option value="care">منتجات عناية</option>
+                                <option value="gifts">هدايا</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold mb-1">العنوان الإنجليزي</label>
+                            <input type="text" id="p-subtitle" placeholder="FAL AL RAYAN" class="w-full border hairline-border rounded-xl px-3 py-2 bg-white">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-1">الوصف المختصر</label>
+                        <textarea id="p-desc" rows="2" class="w-full border hairline-border rounded-xl px-3 py-2 bg-white"></textarea>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-1">الفئات والأسعار (كل سطر: الاسم | السعر) *</label>
+                        <textarea id="p-sizes" rows="2" required placeholder="بوكس قياسي | 42000" class="w-full border hairline-border rounded-xl px-3 py-2 bg-white"></textarea>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-1">خيارات إضافية (مفصولة بفاصلة)</label>
+                        <input type="text" id="p-options" placeholder="خيار 1، خيار 2" class="w-full border hairline-border rounded-xl px-3 py-2 bg-white">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block font-bold">صورة المنتج (رفع من الهاتف أو رابط)</label>
+                        <input type="text" id="p-image" placeholder="مثال: https://firebasestorage.googleapis.com/..." class="w-full border hairline-border rounded-xl px-3 py-2 bg-white">
+                        <div class="flex items-center justify-between gap-2">
+                            <label id="product-upload-label" class="luxury-outline-button px-3 py-1.5 font-bold cursor-pointer">
+                                التقاط / رفع صورة
+                                <input type="file" id="p-image-file" accept="image/*" capture="environment" onchange="handleProductImageUpload(event)" class="hidden">
+                            </label>
+                            <button type="button" onclick="clearProductImage()" class="text-red-700 underline cursor-pointer">مسح الصورة</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="submit" id="save-product-btn" class="luxury-button flex-grow py-3 font-bold cursor-pointer">حفظ المنتج في القاعدة</button>
+                        <button type="button" onclick="resetProductFormMode()" class="luxury-outline-button px-4 py-3 font-bold cursor-pointer">جديد</button>
+                    </div>
+                </form>
+                <div class="border-t hairline-border pt-4 space-y-2">
+                    <span class="block font-bold text-editorial-charcoal">المنتجات الحالية</span>
+                    <div id="products-list" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <div id="drawer-settings-section" class="hidden space-y-4">
+                <form id="settings-form" onsubmit="saveStoreSettings(event)" class="space-y-3">
+                    <div>
+                        <label class="block font-bold mb-1">رقم واتساب استقبال الطلبات</label>
+                        <input type="text" id="s-whatsapp" dir="ltr" value="249901723079" class="w-full border hairline-border rounded-xl px-3 py-2 bg-white">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-bold mb-1">سعر الباقة المتكاملة</label>
+                            <input type="number" id="s-suite-price" value="185000" class="w-full border hairline-border rounded-xl px-3 py-2 bg-white">
+                        </div>
+                        <div>
+                            <label class="block font-bold mb-1">السعر السابق للباقة</label>
+                            <input type="number" id="s-suite-old" value="215000" class="w-full border hairline-border rounded-xl px-3 py-2 bg-white">
+                        </div>
+                    </div>
+                    <button type="submit" class="luxury-button w-full py-3 font-bold cursor-pointer">حفظ الإعدادات</button>
+                </form>
+            </div>
+        </div>
+    </aside>
+
+    <div id="admin-toast" class="fixed bottom-6 right-6 z-50 bg-editorial-charcoal text-editorial-ivory border border-editorial-gold/50 px-5 py-3 rounded-xl shadow-xl text-xs hidden"></div>
+
+    <script>
+        "use strict";
+
+        const APP_ID = (typeof window.__app_id === "string" && window.__app_id.trim())
+            ? window.__app_id.trim()
+            : "fal-alrayan-store";
+
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyDy_sZYi_y6MY6v3NZF6nbunsGWx9NNAZc",
+            authDomain: "fal-alrayan-store.firebaseapp.com",
+            projectId: "fal-alrayan-store",
+            storageBucket: "fal-alrayan-store.firebasestorage.app",
+            messagingSenderId: "475682387924",
+            appId: "1:475682387924:web:95decba63480922b7f8841",
+            measurementId: "G-BH4HSSEJWP"
+        };
+
+        const DEFAULT_SEED_PRODUCTS = [
+            {
+                id: "groom-box",
+                sectionGroup: "fal",
+                category: "groom",
+                badge: "الفال / فال العريس",
+                subtitle: "GROOM EDITION",
+                name: "فال العريس",
+                shortDesc: "بوكس أسود فخم وهيبة مع أشكال مختلفة وطباعة اسم العريس حسب رغبة العميل.",
+                nameLabel: "اسم العريس على البوكس",
+                namePlaceholder: "مثال: أحمد علي",
+                nameRequired: true,
+                allowColorSwatches: true,
+                customOptions: ["شكل كلاسيكي أسود وذهبي", "شكل ملكي مطفي بلمعة ذهبية"],
+                sizes: [{ label: "بوكس قياسي", price: 42000 }, { label: "بوكس VIP ملكي", price: 70000 }],
+                active: true
+            },
+            {
+                id: "bride-box",
+                sectionGroup: "fal",
+                category: "bride",
+                badge: "الفال / فال العروس",
+                subtitle: "BRIDAL SUITE",
+                name: "فال العروس",
+                shortDesc: "بوكس ملكي فاخر بفيونكة ذهبية واسم العروس على البوكس ونكهات راقية حسب الرغبة.",
+                nameLabel: "اسم العروس على البوكس",
+                namePlaceholder: "مثال: سارة محمد",
+                nameRequired: true,
+                allowColorSwatches: true,
+                customOptions: ["نكهة التمر واللوز الفاخر", "نكهة الشوكولاتة والزعفران", "نكهة الفانيليا والورد"],
+                sizes: [{ label: "بوكس كلاسيكي فاخر", price: 45000 }, { label: "بوكس ملكي VIP", price: 75000 }],
+                active: true
+            },
+            {
+                id: "guests-box",
+                sectionGroup: "fal",
+                category: "guests",
+                badge: "الفال / فال الضيوف",
+                subtitle: "GUEST FAVORS",
+                name: "فال الضيوف",
+                shortDesc: "بوكسات صغيرة فاخرة بشكل حضاري ومرتب بالأعداد 50 / 100 / 200 مع اسم العروسين وتاريخ الفرح.",
+                nameLabel: "اسم العروسين وتاريخ الفرح",
+                namePlaceholder: "مثال: سارة وأحمد - 20/12/2026",
+                nameRequired: false,
+                allowColorSwatches: true,
+                customOptions: [],
+                sizes: [{ label: "عدد 50 بوكس", price: 85000 }, { label: "عدد 100 بوكس", price: 160000 }, { label: "عدد 200 بوكس", price: 300000 }],
+                active: true
+            },
+            {
+                id: "care-soap-and-set",
+                sectionGroup: "care",
+                category: "care",
+                badge: "منتجات عناية",
+                subtitle: "NATURAL CARE",
+                name: "صابونية ومنتجات عناية",
+                shortDesc: "صابونية للوجه والجسم ومنتجات عناية قبل العرس وبعده، متوفرة منفردة أو مع الفال.",
+                nameLabel: "ملاحظة أو إهداء (اختياري)",
+                namePlaceholder: "مثال: قبل الزفاف أو مع الفال",
+                nameRequired: false,
+                allowColorSwatches: false,
+                customOptions: ["صابونية للوجه والجسم (منفردة)", "عناية قبل العرس وبعده (منفردة)", "مضافة مع الفال"],
+                sizes: [{ label: "عبوة صابونية العناية", price: 14000 }, { label: "مجموعة عناية متكاملة", price: 32000 }],
+                active: true
+            },
+            {
+                id: "gifts-collection",
+                sectionGroup: "gifts",
+                category: "gifts",
+                badge: "هدايا",
+                subtitle: "CURATED GIFTS",
+                name: "بوكسات هدايا وميكس",
+                shortDesc: "هدايا جاهزة للعروس من صاحباتها، للعريس من أصحابه، للضيوف المميزين والأهل، أو ميكس (فال + صابونية + عناية).",
+                nameLabel: "اسم المهدى إليه أو عبارة الإهداء",
+                namePlaceholder: "مثال: من صاحبات العروس / ميكس ملكي",
+                nameRequired: false,
+                allowColorSwatches: true,
+                customOptions: ["هدية جاهزة", "هدية للعروس من صاحباتها", "هدية للعريس من أصحابه", "هدية للضيوف المميزين وأهل العروسين", "ميكس: فال + صابونية + عناية"],
+                sizes: [{ label: "بوكس هدية مميز", price: 38000 }, { label: "بوكس هدية ميكس فاخر", price: 68000 }],
+                active: true
+            }
+        ];
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        const storage = firebase.storage();
+
+        const state = {
+            orders: [],
+            products: [...DEFAULT_SEED_PRODUCTS],
+            settings: {},
+            activeEdit: null,
+            editingProductId: null,
+            pendingDeleteProductId: null,
+            savingProduct: false,
+            unsubscribers: []
+        };
+
+        function esc(val) {
+            return String(val ?? "").replace(/[&<>"']/g, ch => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            }[ch]));
+        }
+
+        function sanitizeImageUrl(rawUrl) {
+            const cleaned = String(rawUrl || "").trim();
+            if (!cleaned) return "";
+            if (/^https?:\/\//i.test(cleaned)) return cleaned;
+            if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[a-zA-Z0-9+/=]+$/i.test(cleaned)) {
+                return cleaned;
+            }
+            if (/^(\.\/|\/)?[a-zA-Z0-9_\-./]+\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(cleaned)) {
+                return cleaned;
+            }
+            return "";
+        }
+
+        function compressImage(file, maxWidth = 1200, quality = 0.78) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error("تعذر قراءة ملف الصورة"));
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error("تعذر تحليل الصورة"));
+                    img.onload = () => {
+                        const origW = img.width || maxWidth;
+                        const origH = img.height || maxWidth;
+                        const scale = origW > maxWidth ? (maxWidth / origW) : 1;
+                        const targetW = Math.max(1, Math.round(origW * scale));
+                        const targetH = Math.max(1, Math.round(origH * scale));
+
+                        const canvas = document.createElement("canvas");
+                        canvas.width = targetW;
+                        canvas.height = targetH;
+                        const ctx = canvas.getContext("2d");
+                        if (!ctx) {
+                            reject(new Error("تعذر تهيئة Canvas للضغط"));
+                            return;
+                        }
+                        ctx.drawImage(img, 0, 0, targetW, targetH);
+                        canvas.toBlob(blob => {
+                            if (!blob) {
+                                reject(new Error("تعذر ضغط الصورة"));
+                                return;
+                            }
+                            resolve(blob);
+                        }, "image/jpeg", quality);
+                    };
+                    img.src = String(reader.result || "");
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function uploadImageToStorage(file, folder = "products") {
+            if (!file || !String(file.type || "").startsWith("image/")) {
+                throw new Error("يرجى اختيار ملف صورة صالح");
+            }
+            const compressed = await compressImage(file, 1200, 0.78);
+            const maxBytes = 2 * 1024 * 1024;
+            if (compressed.size > maxBytes) {
+                throw new Error("حجم الصورة بعد الضغط يتجاوز 2MB");
+            }
+            const randomSuffix = Math.random().toString(36).slice(2, 8);
+            const safeFolder = folder === "hero" ? "hero" : "products";
+            const filePath = `artifacts/${APP_ID}/${safeFolder}/${Date.now()}_${randomSuffix}.jpg`;
+            const ref = storage.ref(filePath);
+            const snapshot = await ref.put(compressed, { contentType: "image/jpeg" });
+            return await snapshot.ref.getDownloadURL();
+        }
+
+        function notify(msg) {
+            const el = document.getElementById("admin-toast");
+            el.textContent = msg;
+            el.classList.remove("hidden");
+            clearTimeout(window.__adminToastTimer);
+            window.__adminToastTimer = setTimeout(() => el.classList.add("hidden"), 3000);
+        }
+
+        function publicCol(name) {
+            return db.collection("artifacts").doc(APP_ID).collection("public").doc("data").collection(name);
+        }
+
+        function buildDefaultProductSvg(category) {
+            const safeCat = ["groom", "bride", "guests", "care", "gifts", "fal"].includes(String(category))
+                ? String(category)
+                : "fal";
+            if (safeCat === "groom") {
+                return `<svg viewBox="0 0 220 240" class="w-40 h-44" fill="none"><rect x="38" y="90" width="144" height="100" rx="12" fill="#1E1916" stroke="#C58A25" stroke-width="2.2"/><rect x="30" y="70" width="160" height="28" rx="8" fill="#151210" stroke="#C58A25" stroke-width="2.2"/><rect x="100" y="70" width="20" height="120" fill="#C58A25"/></svg>`;
+            }
+            if (safeCat === "bride") {
+                return `<svg viewBox="0 0 220 240" class="w-40 h-44" fill="none"><rect x="42" y="94" width="136" height="96" rx="14" fill="#FFFDF9" stroke="#C58A25" stroke-width="2.2"/><rect x="34" y="74" width="152" height="28" rx="9" fill="#FFF8EA" stroke="#C58A25" stroke-width="2.2"/><rect x="101" y="74" width="18" height="116" fill="#C58A25"/></svg>`;
+            }
+            return `<svg viewBox="0 0 220 240" class="w-40 h-44" fill="none"><rect x="44" y="92" width="132" height="98" rx="14" fill="#FFFDF9" stroke="#C58A25" stroke-width="2.2"/><rect x="36" y="70" width="148" height="26" rx="8" fill="#F8EEDB" stroke="#C58A25" stroke-width="2.2"/><rect x="101" y="70" width="18" height="120" fill="#C58A25"/></svg>`;
+        }
+
+        function renderProductMedia(product) {
+            const safeSrc = sanitizeImageUrl(product?.image);
+            if (!safeSrc) return buildDefaultProductSvg(product?.category);
+
+            const container = document.createElement("div");
+            container.className = "w-full h-full flex items-center justify-center";
+            const img = document.createElement("img");
+            img.src = safeSrc;
+            img.alt = String(product?.name || "منتج");
+            img.loading = "lazy";
+            img.className = "w-full h-full object-cover rounded-xl";
+            img.addEventListener("error", () => {
+                container.innerHTML = buildDefaultProductSvg(product?.category);
+            }, { once: true });
+            container.appendChild(img);
+            return container.outerHTML;
+        }
+
+        function renderMirrorProducts() {
+            const grid = document.getElementById("mirror-products-grid");
+            if (!grid) return;
+
+            const falItems = state.products.filter(p => p.sectionGroup === "fal" || ["groom", "bride", "guests", "fal"].includes(p.category));
+            const careItems = state.products.filter(p => p.category === "care");
+            const giftItems = state.products.filter(p => p.category === "gifts");
+
+            const renderCards = list => list.map(p => {
+                const price = Number(p.sizes?.[0]?.price || 0).toLocaleString("en-US");
+                return `
+                    <article class="product-card flex flex-col bg-white border hairline-border rounded-2xl overflow-hidden">
+                        <div data-edit-type="image" data-edit-target="product" data-product-id="${esc(p.id)}" data-edit-label="صورة: ${esc(p.name)}" onclick="triggerEditable(this)" class="editable-target relative aspect-[4/5] m-2.5 rounded-2xl bg-editorial-cream border border-editorial-gold/25 flex items-center justify-center p-5 overflow-hidden">
+                            <span class="absolute top-3 right-3 text-[10px] tracking-[0.18em] text-editorial-taupe uppercase">${esc(p.subtitle || "")}</span>
+                            ${renderProductMedia(p)}
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col justify-between space-y-2">
+                            <div class="flex items-baseline justify-between gap-2">
+                                <h4 data-edit-type="text" data-edit-target="product" data-product-id="${esc(p.id)}" data-product-field="name" data-edit-label="اسم المنتج" onclick="triggerEditable(this)" class="editable-target font-amiri text-xl sm:text-2xl text-editorial-charcoal px-1">${esc(p.name)}</h4>
+                                <span class="text-xs sm:text-sm font-bold text-[#A66C17] shrink-0">من ${price} ج.س</span>
+                            </div>
+                            <p data-edit-type="text" data-edit-target="product" data-product-id="${esc(p.id)}" data-product-field="shortDesc" data-edit-label="وصف المنتج" onclick="triggerEditable(this)" class="editable-target text-xs text-editorial-taupe leading-relaxed px-1">${esc(p.shortDesc || "")}</p>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            grid.innerHTML = `
+                <div class="luxury-frame p-6 sm:p-8 space-y-6">
+                    <div class="border-b hairline-border pb-4">
+                        <span class="text-[11px] uppercase tracking-[0.24em] gold-gradient-text font-bold">MAIN SECTION • الفال</span>
+                        <h3 class="font-amiri editorial-title text-2xl sm:text-4xl text-editorial-charcoal mt-1">الفال</h3>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">${renderCards(falItems)}</div>
+                </div>
+                <div class="space-y-4">
+                    <div class="border-b hairline-border pb-3">
+                        <span class="text-[11px] uppercase tracking-[0.22em] gold-gradient-text font-bold">CARE SECTION</span>
+                        <h3 class="font-amiri editorial-title text-2xl sm:text-3xl text-editorial-charcoal mt-1">منتجات عناية</h3>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">${renderCards(careItems)}</div>
+                </div>
+                <div class="space-y-4">
+                    <div class="border-b hairline-border pb-3">
+                        <span class="text-[11px] uppercase tracking-[0.22em] gold-gradient-text font-bold">GIFTS SECTION</span>
+                        <h3 class="font-amiri editorial-title text-2xl sm:text-3xl text-editorial-charcoal mt-1">هدايا</h3>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">${renderCards(giftItems)}</div>
+                </div>
+            `;
+        }
+
+        function applySettingsToMirror(d) {
+            if (!d) return;
+            state.settings = d;
+            if (d.brandName) document.getElementById("mirror-brand-name").textContent = d.brandName;
+            if (d.heroTag) document.getElementById("mirror-hero-tag").textContent = d.heroTag;
+            if (d.heroTitle) document.getElementById("mirror-hero-title").textContent = d.heroTitle;
+            if (d.heroDesc) document.getElementById("mirror-hero-desc").textContent = d.heroDesc;
+            if (d.catalogTitle) document.getElementById("mirror-catalog-title").textContent = d.catalogTitle;
+            if (d.catalogDesc) document.getElementById("mirror-catalog-desc").textContent = d.catalogDesc;
+            if (d.suiteTitle) document.getElementById("mirror-suite-title").textContent = d.suiteTitle;
+            if (d.suiteDesc) document.getElementById("mirror-suite-desc").textContent = d.suiteDesc;
+            if (d.storyTitle) document.getElementById("mirror-story-title").textContent = d.storyTitle;
+            if (d.storyBody) document.getElementById("mirror-story-body").textContent = d.storyBody;
+            if (d.footerTagline) document.getElementById("mirror-footer-tagline").textContent = d.footerTagline;
+
+            const heroBox = document.getElementById("mirror-hero-image-box");
+            const safeHero = sanitizeImageUrl(d.heroImage);
+            if (heroBox && safeHero) {
+                heroBox.innerHTML = "";
+                const img = document.createElement("img");
+                img.src = safeHero;
+                img.alt = "هوية المتجر";
+                img.loading = "lazy";
+                img.className = "w-full h-full object-contain rounded-xl";
+                heroBox.appendChild(img);
+            }
+            if (d.whatsappNumber) document.getElementById("s-whatsapp").value = d.whatsappNumber;
+            if (d.suitePrice) document.getElementById("s-suite-price").value = d.suitePrice;
+            if (d.suiteOldPrice) document.getElementById("s-suite-old").value = d.suiteOldPrice;
+        }
+
+        function triggerEditable(el) {
+            if (!el || state.activeEdit) return;
+            const editType = el.dataset.editType;
+            const target = el.dataset.editTarget || "settings";
+            const field = el.dataset.editField || el.dataset.productField || "";
+            const productId = el.dataset.productId || "";
+            const label = el.dataset.editLabel || "تعديل العنصر";
+
+            el.classList.add("editable-loading");
+            setTimeout(() => {
+                el.classList.remove("editable-loading");
+
+                let currentValue = "";
+                if (editType === "text") {
+                    currentValue = el.textContent.trim();
+                } else if (target === "product" && productId) {
+                    const prod = state.products.find(p => p.id === productId);
+                    currentValue = prod?.image || "";
+                } else {
+                    currentValue = state.settings?.[field] || "";
+                }
+
+                state.activeEdit = { editType, target, field, productId, label };
+                openEditModal(label, editType, currentValue);
+            }, 220);
+        }
+
+        function openEditModal(label, editType, value) {
+            document.getElementById("edit-modal-title").textContent = label;
+            const textBox = document.getElementById("edit-text-container");
+            const imgBox = document.getElementById("edit-image-container");
+
+            if (editType === "image") {
+                textBox.classList.add("hidden");
+                imgBox.classList.remove("hidden");
+                document.getElementById("edit-image-input").value = value || "";
+                document.getElementById("edit-image-file").value = "";
+                refreshModalImagePreview();
+            } else {
+                imgBox.classList.add("hidden");
+                textBox.classList.remove("hidden");
+                const ta = document.getElementById("edit-text-input");
+                ta.value = value || "";
+                setTimeout(() => ta.focus(), 40);
+            }
+
+            document.getElementById("edit-modal-backdrop").classList.remove("hidden");
+            const modal = document.getElementById("edit-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeEditModal() {
+            state.activeEdit = null;
+            document.getElementById("edit-modal-backdrop").classList.add("hidden");
+            const modal = document.getElementById("edit-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function refreshModalImagePreview() {
+            const val = document.getElementById("edit-image-input").value.trim();
+            const preview = document.getElementById("edit-image-preview");
+            if (!val) {
+                preview.innerHTML = `<span>رسم افتراضي</span>`;
+                return;
+            }
+            const safeUrl = sanitizeImageUrl(val);
+            if (!safeUrl) {
+                preview.innerHTML = `<span class="text-red-700">رابط أو مسار صورة غير مدعوم</span>`;
+                return;
+            }
+            preview.innerHTML = "";
+            const img = document.createElement("img");
+            img.src = safeUrl;
+            img.alt = "معاينة الصورة";
+            img.className = "max-h-full max-w-full object-contain rounded-lg";
+            img.addEventListener("error", () => {
+                preview.innerHTML = `<span class="text-red-700">تعذر تحميل الصورة</span>`;
+            }, { once: true });
+            preview.appendChild(img);
+        }
+
+        function clearModalImageValue() {
+            document.getElementById("edit-image-input").value = "";
+            document.getElementById("edit-image-file").value = "";
+            refreshModalImagePreview();
+        }
+
+        async function handleModalFileChange(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            const uploadLabel = document.getElementById("upload-label");
+            const originalHtml = uploadLabel ? uploadLabel.innerHTML : "";
+            const folder = state.activeEdit?.target === "product" ? "products" : "hero";
+
+            try {
+                if (uploadLabel) {
+                    uploadLabel.textContent = "جارٍ الرفع...";
+                }
+                const downloadUrl = await uploadImageToStorage(file, folder);
+                document.getElementById("edit-image-input").value = downloadUrl;
+                refreshModalImagePreview();
+                notify("تم ضغط الصورة ورفعها بنجاح");
+            } catch (err) {
+                notify(err.message || "تعذر رفع الصورة");
+            } finally {
+                if (uploadLabel && originalHtml) {
+                    uploadLabel.innerHTML = originalHtml;
+                }
+                event.target.value = "";
+            }
+        }
+
+        async function handleProductImageUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            const labelEl = document.getElementById("product-upload-label");
+            const originalHtml = labelEl ? labelEl.innerHTML : "";
+
+            try {
+                if (labelEl) {
+                    labelEl.textContent = "جارٍ الرفع...";
+                }
+                const downloadUrl = await uploadImageToStorage(file, "products");
+                document.getElementById("p-image").value = downloadUrl;
+                notify("تم رفع صورة المنتج بنجاح");
+            } catch (err) {
+                notify(err.message || "تعذر رفع صورة المنتج");
+            } finally {
+                if (labelEl && originalHtml) {
+                    labelEl.innerHTML = originalHtml;
+                }
+                event.target.value = "";
+            }
+        }
+
+        function clearProductImage() {
+            document.getElementById("p-image").value = "";
+            const fileInput = document.getElementById("p-image-file");
+            if (fileInput) fileInput.value = "";
+        }
+
+        async function ensureAuthenticatedSession() {
+            if (auth.currentUser) return auth.currentUser;
+            const cred = await auth.signInAnonymously();
+            return cred?.user || auth.currentUser;
+        }
+
+        async function confirmAndSaveEdit() {
+            const cfg = state.activeEdit;
+            if (!cfg) return;
+
+            const saveBtn = document.getElementById("confirm-save-btn");
+            saveBtn.disabled = true;
+
+            try {
+                await ensureAuthenticatedSession();
+
+                if (cfg.editType === "text") {
+                    const nextText = document.getElementById("edit-text-input").value.trim();
+                    if (!nextText) {
+                        notify("لا يمكن ترك النص فارغاً");
+                        return;
+                    }
+                    if (cfg.target === "product" && cfg.productId) {
+                        await publicCol("products").doc(cfg.productId).set({
+                            [cfg.field]: nextText,
+                            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                        }, { merge: true });
+                    } else {
+                        await publicCol("settings").doc("store").set({
+                            [cfg.field]: nextText,
+                            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                        }, { merge: true });
+                    }
+                } else {
+                    const rawImg = document.getElementById("edit-image-input").value.trim();
+                    const nextImg = rawImg ? sanitizeImageUrl(rawImg) : "";
+                    if (rawImg && !nextImg) {
+                        notify("يرجى إدخال رابط صورة صالح أو اختيار ملف صورة");
+                        return;
+                    }
+                    if (cfg.target === "product" && cfg.productId) {
+                        await publicCol("products").doc(cfg.productId).set({
+                            image: nextImg,
+                            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                        }, { merge: true });
+                    } else {
+                        await publicCol("settings").doc("store").set({
+                            [cfg.field]: nextImg,
+                            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                        }, { merge: true });
+                    }
+                }
+
+                notify("تم تأكيد وحفظ التعديل في قاعدة البيانات");
+                closeEditModal();
+            } catch (err) {
+                notify("تعذر الحفظ: " + (err?.message || "تحقق من قواعد Firestore"));
+            } finally {
+                saveBtn.disabled = false;
+            }
+        }
+
+        function openDrawerPanel(mode) {
+            document.getElementById("drawer-orders-section").classList.toggle("hidden", mode !== "orders");
+            document.getElementById("drawer-add-product-section").classList.toggle("hidden", mode !== "add-product");
+            document.getElementById("drawer-settings-section").classList.toggle("hidden", mode !== "settings");
+
+            const titles = {
+                orders: "الطلبات الواردة",
+                "add-product": "إدارة المنتجات",
+                settings: "إعدادات المتجر"
+            };
+            document.getElementById("side-panel-title").textContent = titles[mode] || "إدارة المتجر";
+
+            document.getElementById("side-panel-backdrop").classList.remove("hidden");
+            requestAnimationFrame(() => {
+                document.getElementById("side-panel").classList.remove("-translate-x-full");
+            });
+        }
+
+        function closeDrawerPanel() {
+            document.getElementById("side-panel").classList.add("-translate-x-full");
+            setTimeout(() => document.getElementById("side-panel-backdrop").classList.add("hidden"), 250);
+        }
+
+        function parseSizes(raw) {
+            return String(raw || "")
+                .split("\n")
+                .map(line => line.trim())
+                .filter(Boolean)
+                .map(line => {
+                    const parts = line.split("|");
+                    const label = String(parts[0] || "").trim();
+                    const cleanPrice = String(parts.slice(1).join("|") || "").replace(/[^\d.]/g, "");
+                    const price = Number(cleanPrice);
+                    if (!label || !Number.isFinite(price) || price < 0) return null;
+                    return { label, price };
+                })
+                .filter(Boolean);
+        }
+
+        function startProductEdit(productId) {
+            const prod = state.products.find(p => p.id === productId);
+            if (!prod) return;
+            state.editingProductId = prod.id;
+            document.getElementById("p-name").value = prod.name || "";
+            document.getElementById("p-category").value = prod.category || "groom";
+            document.getElementById("p-subtitle").value = prod.subtitle || "";
+            document.getElementById("p-desc").value = prod.shortDesc || "";
+            document.getElementById("p-sizes").value = (prod.sizes || [])
+                .map(s => `${s.label} | ${s.price}`)
+                .join("\n");
+            document.getElementById("p-options").value = (prod.customOptions || []).join("، ");
+            document.getElementById("p-image").value = prod.image || "";
+            openDrawerPanel("add-product");
+            notify(`جاري تعديل "${prod.name}"`);
+        }
+
+        function resetProductFormMode() {
+            state.editingProductId = null;
+            document.getElementById("product-form").reset();
+        }
+
+        async function saveNewProduct(event) {
+            event.preventDefault();
+            if (state.savingProduct) return;
+
+            const name = document.getElementById("p-name").value.trim();
+            const sizes = parseSizes(document.getElementById("p-sizes").value);
+            if (!name || !sizes.length) {
+                notify("يرجى إدخال اسم المنتج وفئة واحدة على الأقل");
+                return;
+            }
+            const rawImg = document.getElementById("p-image").value.trim();
+            const safeImg = rawImg ? sanitizeImageUrl(rawImg) : "";
+            if (rawImg && !safeImg) {
+                notify("يرجى إدخال مسار أو رابط صورة صحيح");
+                return;
+            }
+
+            state.savingProduct = true;
+            const submitBtn = document.getElementById("save-product-btn");
+            if (submitBtn) submitBtn.disabled = true;
+
+            const category = document.getElementById("p-category").value;
+            const sectionGroup = (category === "care" || category === "gifts") ? category : "fal";
+            const customOptions = document.getElementById("p-options").value.split(/[,،\n]/).map(s => s.trim()).filter(Boolean);
+
+            try {
+                await ensureAuthenticatedSession();
+
+                const existingProd = state.editingProductId
+                    ? state.products.find(p => p.id === state.editingProductId)
+                    : null;
+
+                const payload = {
+                    name,
+                    subtitle: document.getElementById("p-subtitle").value.trim() || "FAL AL RAYAN",
+                    category,
+                    sectionGroup,
+                    badge: name,
+                    shortDesc: document.getElementById("p-desc").value.trim(),
+                    image: rawImg ? safeImg : (existingProd?.image || ""),
+                    sizes,
+                    customOptions,
+                    active: true,
+                    allowColorSwatches: true,
+                    nameRequired: category === "groom" || category === "bride",
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                };
+
+                if (state.editingProductId) {
+                    await publicCol("products").doc(state.editingProductId).set(payload, { merge: true });
+                    notify("تم تحديث المنتج في القاعدة");
+                } else {
+                    await publicCol("products").add({
+                        ...payload,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                    notify("تمت إضافة المنتج الجديد");
+                }
+                resetProductFormMode();
+            } catch (err) {
+                notify("تعذر الحفظ: " + (err?.message || "تحقق من الصلاحيات"));
+            } finally {
+                state.savingProduct = false;
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        }
+
+        async function deleteProduct(productId) {
+            if (!productId) return;
+            if (state.pendingDeleteProductId !== productId) {
+                state.pendingDeleteProductId = productId;
+                notify("اضغط زر الحذف مرة أخرى خلال 4 ثوانٍ لتأكيد حذف المنتج");
+                clearTimeout(window.__deleteConfirmTimer);
+                window.__deleteConfirmTimer = setTimeout(() => {
+                    state.pendingDeleteProductId = null;
+                }, 4000);
+                return;
+            }
+            state.pendingDeleteProductId = null;
+            try {
+                await ensureAuthenticatedSession();
+                await publicCol("products").doc(productId).delete();
+                if (state.editingProductId === productId) {
+                    resetProductFormMode();
+                }
+                notify("تم حذف المنتج من قاعدة البيانات");
+            } catch (err) {
+                notify("تعذر الحذف: " + (err?.message || ""));
+            }
+        }
+
+        async function saveStoreSettings(event) {
+            event.preventDefault();
+            const rawPhone = document.getElementById("s-whatsapp").value.trim();
+            const cleanPhone = rawPhone.replace(/\D/g, "");
+            const suitePrice = Number(document.getElementById("s-suite-price").value);
+            const suiteOldPrice = Number(document.getElementById("s-suite-old").value);
+
+            const updates = {
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+            if (cleanPhone.length >= 7) updates.whatsappNumber = cleanPhone;
+            if (Number.isFinite(suitePrice) && suitePrice > 0) updates.suitePrice = suitePrice;
+            if (Number.isFinite(suiteOldPrice) && suiteOldPrice > 0) updates.suiteOldPrice = suiteOldPrice;
+
+            try {
+                await ensureAuthenticatedSession();
+                await publicCol("settings").doc("store").set(updates, { merge: true });
+                notify("تم حفظ إعدادات المتجر في قاعدة البيانات");
+            } catch (err) {
+                notify("تعذر حفظ الإعدادات: " + (err?.message || ""));
+            }
+        }
+
+        async function updateOrderStatus(orderId, status) {
+            try {
+                await ensureAuthenticatedSession();
+                await publicCol("orders").doc(orderId).set({ status }, { merge: true });
+                notify("تم تحديث حالة الطلب");
+            } catch (err) {
+                notify("تعذر التحديث: " + (err?.message || ""));
+            }
+        }
+
+        async function seedDefaultCatalog() {
+            try {
+                await ensureAuthenticatedSession();
+                for (const item of DEFAULT_SEED_PRODUCTS) {
+                    const { id, ...payload } = item;
+                    await publicCol("products").doc(id).set({
+                        ...payload,
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }, { merge: true });
+                }
+                notify("تمت مزامنة التشكيلة الافتراضية");
+            } catch (err) {
+                notify("تعذر المزامنة: " + (err?.message || ""));
+            }
+        }
+
+        function renderProductsList() {
+            const box = document.getElementById("products-list");
+            box.innerHTML = state.products.map(p => `
+                <div class="border hairline-border rounded-xl p-3 bg-white flex items-center justify-between gap-2">
+                    <div>
+                        <b class="text-editorial-charcoal">${esc(p.name)}</b>
+                        <span class="block text-[11px] text-editorial-taupe">${esc(p.category)} • ${Number(p.sizes?.[0]?.price || 0).toLocaleString("en-US")} ج.س</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="startProductEdit('${esc(p.id)}')" class="px-2.5 py-1 rounded-lg border hairline-border text-editorial-charcoal hover:border-editorial-gold cursor-pointer">تعديل</button>
+                        <button type="button" onclick="deleteProduct('${esc(p.id)}')" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-800 cursor-pointer">حذف</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function normalizeOrderStatus(st) {
+            const val = String(st || "new").trim();
+            return val === "جديد" ? "new" : val;
+        }
+
+        function renderOrdersList() {
+            const statusFilter = document.getElementById("filter-order-status").value;
+            const list = state.orders.filter(o => {
+                const currentSt = normalizeOrderStatus(o.status);
+                return statusFilter === "all" || currentSt === statusFilter;
+            });
+            document.getElementById("orders-badge").textContent = state.orders.length;
+            const box = document.getElementById("orders-list");
+
+            if (!list.length) {
+                box.innerHTML = `<p class="text-editorial-taupe text-center py-6">لا توجد طلبات حالياً.</p>`;
+                return;
+            }
+
+            box.innerHTML = "";
+            list.forEach(ord => {
+                const cust = ord.customer || {};
+                const st = normalizeOrderStatus(ord.status);
+                const currency = String(ord.currency || "ج.س");
+                const items = Array.isArray(ord.items) ? ord.items : [];
+
+                const article = document.createElement("article");
+                article.className = "border hairline-border rounded-xl p-3.5 bg-white space-y-2.5";
+
+                const topRow = document.createElement("div");
+                topRow.className = "flex items-center justify-between gap-2";
+
+                const nameEl = document.createElement("b");
+                nameEl.className = "text-sm text-editorial-charcoal";
+                nameEl.textContent = String(cust.name || "عميل");
+
+                const selectEl = document.createElement("select");
+                selectEl.className = "border hairline-border rounded-lg px-2 py-0.5 bg-editorial-ivory";
+                [
+                    { value: "new", label: "جديد (new)" },
+                    { value: "قيد التجهيز", label: "قيد التجهيز" },
+                    { value: "مكتمل", label: "مكتمل" },
+                    { value: "ملغى", label: "ملغى" }
+                ].forEach(optCfg => {
+                    const opt = document.createElement("option");
+                    opt.value = optCfg.value;
+                    opt.textContent = optCfg.label;
+                    if (st === optCfg.value) opt.selected = true;
+                    selectEl.appendChild(opt);
+                });
+                selectEl.addEventListener("change", () => updateOrderStatus(ord.id, selectEl.value));
+
+                topRow.appendChild(nameEl);
+                topRow.appendChild(selectEl);
+
+                const metaEl = document.createElement("p");
+                metaEl.className = "text-editorial-taupe leading-relaxed";
+                metaEl.textContent = `الهاتف: ${String(cust.phone || "")} | تاريخ الفرح: ${String(cust.weddingDate || "-")}`;
+
+                const addrEl = document.createElement("p");
+                addrEl.className = "text-editorial-taupe leading-relaxed";
+                addrEl.textContent = `العنوان / القاعة: ${String(cust.address || "-")}`;
+
+                const itemsWrap = document.createElement("div");
+                itemsWrap.className = "bg-editorial-ivory/80 border hairline-border rounded-lg p-2.5 space-y-1.5";
+                items.forEach(it => {
+                    const qty = Number(it.quantity ?? it.qty ?? 1) || 1;
+                    const unit = Number(it.unitPrice ?? it.price ?? 0) || 0;
+                    const line = Number(it.lineTotal ?? (unit * qty)) || 0;
+                    const row = document.createElement("div");
+                    row.className = "border-b last:border-b-0 hairline-border pb-1 last:pb-0 space-y-0.5";
+
+                    const titleLine = document.createElement("div");
+                    titleLine.className = "flex items-center justify-between gap-2 font-bold text-editorial-charcoal";
+                    const pName = document.createElement("span");
+                    pName.textContent = `${String(it.name || "منتج")} × ${qty}`;
+                    const pPrice = document.createElement("span");
+                    pPrice.className = "text-[#895713]";
+                    pPrice.textContent = `${line.toLocaleString("en-US")} ${currency}`;
+                    titleLine.appendChild(pName);
+                    titleLine.appendChild(pPrice);
+
+                    const detailLine = document.createElement("div");
+                    detailLine.className = "text-[11px] text-editorial-taupe";
+                    const detailsParts = [
+                        it.size ? `الفئة: ${String(it.size)}` : "",
+                        it.customName ? `الطباعة: ${String(it.customName)}` : "",
+                        it.color ? `اللون: ${String(it.color)}` : ""
+                    ].filter(Boolean);
+                    detailLine.textContent = detailsParts.join(" | ");
+
+                    row.appendChild(titleLine);
+                    if (detailsParts.length) row.appendChild(detailLine);
+                    itemsWrap.appendChild(row);
+                });
+
+                const computedSubtotal = items.reduce((acc, it) => {
+                    const qty = Number(it.quantity ?? it.qty ?? 1) || 1;
+                    const unit = Number(it.unitPrice ?? it.price ?? 0) || 0;
+                    return acc + (Number(it.lineTotal ?? (unit * qty)) || 0);
+                }, 0);
+                const subtotalVal = Number(ord.subtotal ?? computedSubtotal) || 0;
+                const discountVal = Number(ord.discount ?? 0) || 0;
+                const totalVal = Number(ord.total ?? Math.max(0, subtotalVal - discountVal)) || 0;
+
+                const totalEl = document.createElement("p");
+                totalEl.className = "font-bold text-[#895713] pt-0.5";
+                totalEl.textContent = `الإجمالي: ${totalVal.toLocaleString("en-US")} ${currency}${discountVal > 0 ? ` (خصم: ${discountVal.toLocaleString("en-US")} ${currency})` : ""}`;
+
+                article.appendChild(topRow);
+                article.appendChild(metaEl);
+                article.appendChild(addrEl);
+                if (items.length) article.appendChild(itemsWrap);
+                article.appendChild(totalEl);
+                box.appendChild(article);
+            });
+        }
+
+        function attachListeners() {
+            state.unsubscribers.forEach(fn => {
+                try { if (typeof fn === "function") fn(); } catch (_) {}
+            });
+            state.unsubscribers = [];
+
+            const uProducts = publicCol("products").onSnapshot(snap => {
+                const arr = [];
+                snap.forEach(doc => {
+                    const data = doc.data() || {};
+                    if (data.active === false) return;
+                    arr.push({ id: doc.id, ...data });
+                });
+                if (arr.length) {
+                    state.products = arr;
+                }
+                renderMirrorProducts();
+                renderProductsList();
+            }, err => {
+                notify("تنبيه قراءة المنتجات: " + (err?.message || ""));
+            });
+
+            const uOrders = publicCol("orders").onSnapshot(snap => {
+                const arr = [];
+                snap.forEach(doc => arr.push({ id: doc.id, ...doc.data() }));
+                arr.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+                state.orders = arr;
+                renderOrdersList();
+            }, () => {});
+
+            const uSettings = publicCol("settings").doc("store").onSnapshot(doc => {
+                if (doc.exists) {
+                    applySettingsToMirror(doc.data() || {});
+                }
+            }, () => {});
+
+            state.unsubscribers.push(uProducts, uOrders, uSettings);
+        }
+
+        window.addEventListener("DOMContentLoaded", async () => {
+            renderMirrorProducts();
+            renderProductsList();
+
+            try {
+                await ensureAuthenticatedSession();
+                document.getElementById("status-dot").className = "w-2.5 h-2.5 rounded-full bg-emerald-500";
+                document.getElementById("status-text").textContent = "متصل — اضغط على أي نص أو صورة للتعديل والحفظ بعد التأكيد";
+                attachListeners();
+            } catch (err) {
+                document.getElementById("status-dot").className = "w-2.5 h-2.5 rounded-full bg-red-500";
+                document.getElementById("status-text").textContent = "تعذر الاتصال السحابي: " + (err.message || "");
+            }
+        });
+    </script>
+</body>
+</html>
